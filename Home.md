@@ -20,7 +20,7 @@ The API is built around four main entities:
 ## 🚀 Quick Start
 
 1. [Set up your environment](Getting-Started.md)
-2. [Understand the core concepts](Core-Module/Overview.md)
+2. [Understand the core concepts](Core‐Module-Overview.md)
 3. [Explore the API endpoints](API-Reference.md)
 
 ## 📞 Support
