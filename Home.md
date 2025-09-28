@@ -1,22 +1,28 @@
-## 🚀 Feature: Core Module Implementation
+# CycleCore API Documentation
 
-### Overview
-Implemented the core module with basic CRUD functionality for the main entities: ObjectTypes, Objects, Lifelines, and Episodes.
+Welcome to the CycleCore API documentation. This API provides lifecycle management for objects through a comprehensive tracking system.
 
-### ✅ What's Added
+## 🌟 Features
 
-#### 🏗️ **Entities & Relationships**
-- **ObjectType**: Base type for objects with one-to-many relationship to Objects
-- **Object**: Main entity with relationships to ObjectType and Lifeline
-- **Lifeline**: Lifecycle management with one-to-one to Object and one-to-many to Episodes  
-- **Episode**: Events in lifeline with many-to-one relationship to Lifeline
+- **Object Management**: Create and manage different types of objects
+- **Lifecycle Tracking**: Track object lifecycles through lifelines  
+- **Episode Management**: Record significant events in object lifecycles
+- **Relationship Management**: Maintain relationships between entities
 
-#### 🔧 **Features**
-- Complete CRUD operations for all entities
-- Proper TypeORM relationships with cascade options
-- Input validation using class-validator and class-transformer
-- Safe deletion with dependency validation
-- RESTful API endpoints with query parameter support
-- Comprehensive error handling with meaningful messages
+## 🏗️ Core Architecture
 
-#### 📋 **API Endpoints**
+The API is built around four main entities:
+- **ObjectTypes**: Categories/templates for objects
+- **Objects**: Individual tracked items
+- **Lifelines**: Lifecycle containers for objects
+- **Episodes**: Events within lifecycles
+
+## 🚀 Quick Start
+
+1. [Set up your environment](Getting-Started.md)
+2. [Understand the core concepts](Core-Module/Overview.md)
+3. [Explore the API endpoints](API-Reference.md)
+
+## 📞 Support
+
+For questions or issues, please check our [FAQ](FAQ.md) or [create an issue](../../issues).
