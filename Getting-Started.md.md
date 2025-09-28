@@ -25,3 +25,31 @@ npm run migration:run
 
 # Start the development server
 npm run start:dev
+```
+
+## Environment Variables
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+DB_NAME=cycle_core
+TYPEORM_SYNC=true
+```
+
+## First API Call
+
+Test your setup by creating an object type:
+
+```bash
+curl -X POST http://localhost:3000/object-types \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Vehicle"}'
+```
+
+## Next Steps
+
+- Understand Core Concepts
+- Explore API Endpoints
+- Run Tests
