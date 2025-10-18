@@ -76,6 +76,70 @@ GET /object-types?max=10
 GET /object-types/1
 ```
 
+### Export Object Type
+```http
+GET /object-types/1/export
+```
+
+**Description:** Downloads the object type data as a JSON file.
+
+**Response:** File download with content:
+```json
+{
+  "id": 1,
+  "name": "Vehicle",
+  "createdAt": "2025-09-28T10:00:00Z",
+  "updatedAt": "2025-09-28T10:00:00Z"
+}
+```
+
+### Import Object Type
+```http
+POST /object-types/import
+Content-Type: multipart/form-data
+
+file: [JSON file]
+```
+
+**File Format Requirements:**
+```json
+{
+  "name": "Imported Vehicle Type"
+}
+```
+
+**Features:**
+- Validates imported JSON against CreateObjectTypeDto schema
+- Automatically trims whitespace from name field
+- Returns detailed validation errors if file format is invalid
+- Creates new object type from imported data
+
+**Success Response:**
+```json
+{
+  "id": 2,
+  "name": "Imported Vehicle Type",
+  "createdAt": "2025-09-28T10:00:00Z",
+  "updatedAt": "2025-09-28T10:00:00Z"
+}
+```
+
+**Error Response (Invalid File):**
+```json
+{
+  "message": "Validation failed for imported file",
+  "errors": [
+    {
+      "property": "name",
+      "constraints": {
+        "isNotEmpty": "name must not be an empty string"
+      }
+    }
+  ],
+  "statusCode": 400
+}
+```
+
 ### Update Object Type
 ```http
 PATCH /object-types/1
@@ -298,7 +362,7 @@ DELETE /episodes/1
 | Status Code | Description | Example |
 |-------------|-------------|---------|
 | 200 | Success | Request completed successfully |
-| 400 | Bad Request | Validation errors, missing required fields |
+| 400 | Bad Request | Validation errors, missing required fields, invalid file format |
 | 404 | Not Found | Entity with specified ID doesn't exist |
 | 409 | Conflict | Cannot delete due to dependencies |
 | 500 | Server Error | Unexpected server error |
@@ -309,6 +373,11 @@ DELETE /episodes/1
 - Cannot be empty
 - Cannot contain only whitespace
 - Automatically trimmed
+
+### File Import
+- Must be valid JSON format
+- Must contain valid object type data
+- File size limits apply (handled by multer)
 
 ### Relationships
 - Foreign key IDs must reference existing entities
@@ -346,6 +415,17 @@ POST /episodes
 {"name": "In Service", "lifelineId": 1}
 ```
 
+### Import/Export Workflow
+```bash
+# 1. Export existing object type
+GET /object-types/1/export
+# Downloads: vehicle-type.json
+
+# 2. Import to create new type
+POST /object-types/import
+# Upload: modified-vehicle-type.json
+```
+
 ### Query Related Data
 ```bash
 # Get object with all relationships
@@ -356,3 +436,4 @@ GET /episodes?lifelineId=1
 
 # Get lifeline with its object
 GET /lifelines/1
+```

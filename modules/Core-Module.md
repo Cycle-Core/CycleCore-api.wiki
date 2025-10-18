@@ -27,6 +27,12 @@ src/core/
 - `createdAt`: Creation timestamp
 - `updatedAt`: Last update timestamp
 
+**Features**:
+- ✅ CRUD operations
+- ✅ Import/Export functionality
+- ✅ File validation
+- ✅ Dependency checking before deletion
+
 **Relationships**:
 - One ObjectType can have many Objects
 
@@ -83,6 +89,12 @@ src/core/
 3. **Optionally create Lifeline** for the object
 4. **Add Episodes** to track lifecycle events
 
+### Import/Export Workflow
+1. **Export ObjectType** as JSON file for backup/sharing
+2. **Import ObjectType** from JSON file with validation
+3. **File validation** ensures data integrity
+4. **Error handling** provides detailed feedback
+
 ### Deletion Safety
 - **ObjectType**: Cannot be deleted if objects reference it
 - **Object**: Can be deleted (lifeline becomes orphaned)
@@ -93,6 +105,7 @@ src/core/
 - **Names**: Cannot be empty or whitespace-only
 - **Relationships**: Foreign keys are validated before creation
 - **Dependencies**: Checked before deletion
+- **File imports**: JSON structure and content validation
 
 ## 🎯 Use Cases
 
@@ -118,6 +131,14 @@ ObjectType: "Medical Equipment"
         └── Episode: "Under Maintenance"
 ```
 
+### Example 3: Data Migration/Backup
+```
+1. Export existing ObjectTypes: GET /object-types/1/export
+2. Modify exported JSON file as needed
+3. Import to new system: POST /object-types/import
+4. Validate imported data automatically
+```
+
 ## 🔧 Configuration
 
 The Core Module is automatically imported into the main AppModule:
@@ -132,21 +153,60 @@ The Core Module is automatically imported into the main AppModule:
 export class AppModule {}
 ```
 
+### Import/Export Configuration
+- **File upload**: Handled by `@nestjs/platform-express` with `FileInterceptor`
+- **Validation**: Uses `class-validator` and `class-transformer`
+- **File types**: JSON format only
+- **Security**: Input sanitization and validation
+
 ## 📊 Performance Considerations
 
 - **Eager Loading**: ObjectType is eagerly loaded with Objects
 - **Relations**: Use explicit relations in queries for other entities  
 - **Indexing**: Foreign keys are automatically indexed
 - **Pagination**: Supported through `max` query parameter
+- **File Processing**: Efficient JSON parsing and validation
+- **Memory Management**: File uploads are processed in memory (suitable for JSON files)
 
 ## 🚨 Error Handling
 
 All services implement consistent error handling:
 - **404**: Entity not found
-- **400**: Validation errors or business rule violations
+- **400**: Validation errors, business rule violations, or invalid file format
 - **500**: Unexpected server errors
 
 Common error scenarios:
 - Creating object with non-existent ObjectType
 - Deleting ObjectType with existing objects
 - Creating episode without valid Lifeline
+- Importing invalid JSON file format
+- File upload errors
+
+### Import-Specific Errors
+- **Invalid JSON**: Malformed JSON file
+- **Schema validation**: Missing or invalid fields
+- **Type validation**: Incorrect data types
+- **Business rules**: Duplicate names or constraint violations
+
+## 🔒 Security Features
+
+### Input Validation
+- **Whitelist validation**: Only allowed properties accepted
+- **Sanitization**: Automatic trimming and cleaning
+- **Type checking**: Strong TypeScript typing
+- **File validation**: JSON structure verification
+
+### Data Integrity
+- **Foreign key constraints**: Database-level integrity
+- **Transaction handling**: Atomic operations
+- **Rollback capability**: Failed operations don't corrupt data
+- **Validation pipelines**: Multi-layer validation
+
+## 📈 Extensibility
+
+The Core Module is designed for easy extension:
+- **New entities**: Follow existing patterns
+- **Additional features**: Leverage existing validation and error handling
+- **Import/Export**: Easily extendable to other entities
+- **Custom validation**: Add business-specific rules
+- **File formats**: Can be extended to support CSV, XML, etc.
